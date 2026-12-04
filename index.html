@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thread Harbor</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header class="masthead">
+    <div><div class="selvedge" aria-hidden="true"></div><h1>Thread Harbor</h1></div>
+    <label>Sample card<select id="card"></select></label>
+  </header>
+  <div class="workshop">
+    <section class="panel fabric" aria-labelledby="fabric-title">
+      <header class="section-head"><div><h2 id="fabric-title">Cloth</h2><p id="progress"></p></div><div class="tabs" aria-label="Cloth face"><button type="button" data-face="front" aria-pressed="true">Front</button><button type="button" data-face="back" aria-pressed="false">Back</button></div></header>
+      <div class="loom-bar" id="loom-bar" aria-label="Current shed"></div>
+      <div class="cloth-shell" aria-label="Woven cloth"><ol class="cloth" id="cloth"></ol></div>
+      <div class="meters"><p id="warp-float"></p><p id="weft-float"></p></div>
+      <output id="crossing" class="crossing">Select a finished crossing to identify its yarn.</output>
+    </section>
+    <aside class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Loom controls</h2>
+      <fieldset class="threading"><legend>Warp threading</legend><div id="threading"></div></fieldset>
+      <fieldset><legend>Lift harnesses</legend><div class="harness" id="lifts"></div></fieldset>
+      <p class="shuttles" id="shuttles"></p>
+      <form id="pick-form" class="pick-form">
+        <label>Shuttle<select id="shuttle"><option value="A">Shuttle A</option><option value="B">Shuttle B</option></select></label>
+        <label>Start edge<select id="edge"><option value="left">Left edge</option><option value="right">Right edge</option></select></label>
+        <button class="primary" id="insert" type="submit">Insert pick</button>
+      </form>
+      <div class="maintenance"><button id="undo" type="button">Undo pick</button><button id="reset" type="button">New cloth</button><button id="save" type="button">Save loom</button><button id="restore" type="button">Open saved</button></div>
+      <p id="notice" role="status"></p>
+    </aside>
+    <section class="panel sample" aria-labelledby="sample-title">
+      <header class="section-head"><div><h2 id="sample-title">Sample card</h2><p id="target-caption"></p></div><output id="verdict"></output></header>
+      <div class="sample-body"><ol id="target" class="target" aria-label="Requested front"></ol><ol id="instructions" class="instructions" aria-label="Pick order"></ol></div>
+      <ul id="issues" class="issues"></ul>
+    </section>
+  </div>
+</main>
+<script type="module" src="src/app.mjs"></script>
+</body></html>
