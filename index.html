@@ -1,37 +1,60 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thread Harbor</title><link rel="stylesheet" href="style.css"></head>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thread Harbor · 试印架</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
   <header class="masthead">
-    <div><div class="selvedge" aria-hidden="true"></div><h1>Thread Harbor</h1></div>
-    <label>Sample card<select id="card"></select></label>
+    <div><div class="selvedge" aria-hidden="true"></div><h1>Thread Harbor</h1><p class="kicker">试印架 · 实际纬带与布面墨窗</p></div>
+    <label class="picker">稿样<select id="draft"></select></label>
   </header>
   <div class="workshop">
-    <section class="panel fabric" aria-labelledby="fabric-title">
-      <header class="section-head"><div><h2 id="fabric-title">Cloth</h2><p id="progress"></p></div><div class="tabs" aria-label="Cloth face"><button type="button" data-face="front" aria-pressed="true">Front</button><button type="button" data-face="back" aria-pressed="false">Back</button></div></header>
-      <div class="loom-bar" id="loom-bar" aria-label="Current shed"></div>
-      <div class="cloth-shell" aria-label="Woven cloth"><ol class="cloth" id="cloth"></ol></div>
-      <div class="meters"><p id="warp-float"></p><p id="weft-float"></p></div>
-      <output id="crossing" class="crossing">Select a finished crossing to identify its yarn.</output>
+    <section class="panel strip-panel" aria-labelledby="strip-title">
+      <header class="section-head">
+        <div><h2 id="strip-title">实际纬带</h2><p id="draft-caption"></p></div>
+        <div class="tabs" aria-label="Strip view"><button type="button" data-face="front" aria-pressed="true">正面</button><button type="button" data-face="back" aria-pressed="false">背面</button></div>
+      </header>
+      <div class="strip-shell" id="strip"></div>
+      <p class="caption" id="strip-caption"></p>
+      <p class="caption" id="rewound"></p>
+      <div class="presets" aria-label="Ink window presets">
+        <button type="button" id="preset-full">整幅 x 0–8 · y 3–4</button>
+        <button type="button" id="preset-left">左四列 x 0–4 · y 3–4</button>
+        <button type="button" id="preset-corner">窗角 x 0–1 · y 3.125–4.125</button>
+      </div>
+      <div class="window-fields">
+        <label>x 起<input id="win-x0" type="number" step="any" value="0"></label>
+        <label>x 止<input id="win-x1" type="number" step="any" value="8"></label>
+        <label>y 起<input id="win-y0" type="number" step="any" value="3"></label>
+        <label>y 止<input id="win-y1" type="number" step="any" value="4"></label>
+      </div>
+      <output id="window-summary" class="caption strong"></output>
+      <output id="crossing" class="crossing">点一块实际交织块，回查原纬、列、两边用量和真实交织。</output>
     </section>
-    <aside class="panel controls" aria-labelledby="controls-title">
-      <h2 id="controls-title">Loom controls</h2>
-      <fieldset class="threading"><legend>Warp threading</legend><div id="threading"></div></fieldset>
-      <fieldset><legend>Lift harnesses</legend><div class="harness" id="lifts"></div></fieldset>
-      <p class="shuttles" id="shuttles"></p>
-      <form id="pick-form" class="pick-form">
-        <label>Shuttle<select id="shuttle"><option value="A">Shuttle A</option><option value="B">Shuttle B</option></select></label>
-        <label>Start edge<select id="edge"><option value="left">Left edge</option><option value="right">Right edge</option></select></label>
-        <button class="primary" id="insert" type="submit">Insert pick</button>
-      </form>
-      <div class="maintenance"><button id="undo" type="button">Undo pick</button><button id="reset" type="button">New cloth</button><button id="save" type="button">Save loom</button><button id="restore" type="button">Open saved</button></div>
+
+    <aside class="panel controls" aria-labelledby="uses-title">
+      <h2 id="uses-title">收布用量</h2>
+      <p class="hint">每纬从上一纬末边往前累加；起点留空即自动接续。用量为 0 或起边不符时整纬不写入。</p>
+      <fieldset><legend>左侧</legend><div id="left-uses" class="uses-host"></div></fieldset>
+      <fieldset><legend>右侧</legend><div id="right-uses" class="uses-host"></div></fieldset>
+      <div class="maintenance">
+        <button type="button" id="rewind">退回一纬</button>
+        <button type="button" id="restore-picks">恢复全部</button>
+        <button type="button" id="save">保存此稿</button>
+        <button type="button" id="open">打开此稿</button>
+        <button type="button" id="download">下载真实账目</button>
+      </div>
       <p id="notice" role="status"></p>
     </aside>
-    <section class="panel sample" aria-labelledby="sample-title">
-      <header class="section-head"><div><h2 id="sample-title">Sample card</h2><p id="target-caption"></p></div><output id="verdict"></output></header>
-      <div class="sample-body"><ol id="target" class="target" aria-label="Requested front"></ol><ol id="instructions" class="instructions" aria-label="Pick order"></ol></div>
-      <ul id="issues" class="issues"></ul>
+
+    <section class="panel ledger-panel" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">墨窗面积账</h2>
+      <p class="hint">每纬、每列分别记墨窗交过的真实面积，以及这一面沾到的纱。翻背仍查同一原纬和同一面积。</p>
+      <div id="ledger" class="ledger-host"></div>
+    </section>
+
+    <section class="panel orders-panel" aria-labelledby="orders-title">
+      <h2 id="orders-title">工单判断</h2>
+      <div id="orders" class="orders"></div>
     </section>
   </div>
 </main>
