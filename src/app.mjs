@@ -2,6 +2,10 @@ import {cards,getCard,inspectSample,sample} from './cards.mjs';
 import {crossing,inspectCloth} from './cloth.mjs';
 import {harnessCount,palette,shed} from './reed.mjs';
 import {configureEnd,makeLoom,restore,serialize,storageKey,undo,weave} from './store.mjs';
+import {doubleCard,initDoubleWorkshop} from './double/view.mjs';
+
+const allCards = [...cards, doubleCard];
+let doubleReady = false;
 
 const byId = id => document.getElementById(id);
 let state = makeLoom(cards[0]);
@@ -24,6 +28,17 @@ function feedback(message,error=false) {
 }
 
 function chooseCard(card) {
+  if (card.kind === 'double') {
+    byId('single-workshop').hidden = true;
+    byId('double-workshop').hidden = false;
+    if (!doubleReady) {
+      initDoubleWorkshop();
+      doubleReady = true;
+    }
+    return;
+  }
+  byId('single-workshop').hidden = false;
+  byId('double-workshop').hidden = true;
   state = makeLoom(card);
   byId('shuttle').value = 'A';
   byId('edge').value = state.bench.A.side;
@@ -148,6 +163,7 @@ function renderSample() {
 }
 
 function render() {
+  if (state.card.kind === 'double') return;
   byId('card').value = state.card.id;
   for (const box of byId('lifts').querySelectorAll('input')) box.checked = Boolean(state.mask & Number(box.value));
   byId('shuttles').textContent = Object.values(state.bench).map(({id,side,color}) => `Shuttle ${id} · ${side} · ${color}`).join('  /  ');
@@ -158,7 +174,7 @@ function render() {
   renderSample();
 }
 
-for (const card of cards) {
+for (const card of allCards) {
   const option = node('option',card.label);
   option.value = card.id;
   byId('card').append(option);
@@ -180,8 +196,9 @@ for (const button of document.querySelectorAll('[data-face]')) button.addEventLi
   renderFabric();
 });
 byId('card').addEventListener('change',event => {
-  chooseCard(getCard(event.target.value));
-  feedback('Loom prepared for this card.');
+  const card = allCards.find(candidate => candidate.id === event.target.value);
+  chooseCard(card);
+  feedback(card.kind === 'double' ? 'Double-layer needle-check sample prepared.' : 'Loom prepared for this card.');
   render();
 });
 byId('pick-form').addEventListener('submit',event => {

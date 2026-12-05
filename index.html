@@ -7,7 +7,7 @@
     <div><div class="selvedge" aria-hidden="true"></div><h1>Thread Harbor</h1></div>
     <label>Sample card<select id="card"></select></label>
   </header>
-  <div class="workshop">
+  <div class="workshop" id="single-workshop">
     <section class="panel fabric" aria-labelledby="fabric-title">
       <header class="section-head"><div><h2 id="fabric-title">Cloth</h2><p id="progress"></p></div><div class="tabs" aria-label="Cloth face"><button type="button" data-face="front" aria-pressed="true">Front</button><button type="button" data-face="back" aria-pressed="false">Back</button></div></header>
       <div class="loom-bar" id="loom-bar" aria-label="Current shed"></div>
@@ -32,6 +32,73 @@
       <header class="section-head"><div><h2 id="sample-title">Sample card</h2><p id="target-caption"></p></div><output id="verdict"></output></header>
       <div class="sample-body"><ol id="target" class="target" aria-label="Requested front"></ol><ol id="instructions" class="instructions" aria-label="Pick order"></ol></div>
       <ul id="issues" class="issues"></ul>
+    </section>
+  </div>
+  <div class="workshop double-workshop" id="double-workshop" hidden>
+    <section class="panel fabric" aria-labelledby="double-fabric-title">
+      <header class="section-head">
+        <div><h2 id="double-fabric-title">Double-layer interlayer</h2><p id="double-progress"></p></div>
+        <div class="tabs" id="double-tabs">
+          <button type="button" data-dview="interlayer" aria-pressed="true">Interlayer</button>
+          <button type="button" data-dview="upper" aria-pressed="false">Upper face</button>
+          <button type="button" data-dview="lower" aria-pressed="false">Lower face</button>
+        </div>
+      </header>
+      <div class="double-shell" aria-label="Four by four interlayer"><ol class="double-grid" id="double-grid"></ol></div>
+      <div class="meters"><p id="double-legend"></p><p id="double-cell-info">Select a cell to inspect its two layers or its knot.</p></div>
+      <output id="double-crossing" class="crossing">Matching colors in the two layers are never treated as a knot.</output>
+    </section>
+    <aside class="panel controls" aria-labelledby="double-controls-title">
+      <h2 id="double-controls-title">Double loom controls</h2>
+      <fieldset><legend>Next pick</legend><p class="shuttles" id="double-next"></p>
+        <div class="harness" id="double-shed"></div>
+        <button class="primary" id="double-weave" type="button">Weave next weft</button>
+      </fieldset>
+      <fieldset><legend>Knots in the interlayer</legend>
+        <p class="shuttles" id="double-tie-state"></p>
+        <div class="maintenance">
+          <button id="double-tie" type="button">Tie selected cell</button>
+          <button id="double-untie" type="button">Undo knot</button>
+          <button id="double-undo-pick" type="button">Undo last weft</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Needle check</legend>
+        <div class="harness" id="double-needle-kind">
+          <label><input type="radio" name="needle-kind" value="soft" checked>Soft one-cell probe</label>
+          <label><input type="radio" name="needle-kind" value="rigid">Rigid two-hole gauge</label>
+        </div>
+        <div class="needle-pad" id="needle-pad">
+          <button type="button" data-dir="up" aria-label="Step up">▲</button>
+          <div><button type="button" data-dir="left" aria-label="Step left">◀</button>
+          <button type="button" data-dir="down" aria-label="Step down">▼</button>
+          <button type="button" data-dir="right" aria-label="Step right">▶</button></div>
+        </div>
+        <div class="maintenance">
+          <button id="needle-enter" type="button">Enter needle</button>
+          <button id="needle-back" type="button">Backstep</button>
+          <button id="needle-reset" type="button">Reset needle</button>
+          <button id="needle-auto" type="button">Check any route</button>
+        </div>
+        <p class="shuttles" id="needle-status">No needle in the cloth.</p>
+      </fieldset>
+      <fieldset><legend>Work order</legend>
+        <select id="double-order"></select>
+        <output id="double-verdict" class="crossing"></output>
+      </fieldset>
+      <div class="maintenance">
+        <button id="double-save" type="button">Save</button>
+        <button id="double-open" type="button">Open saved</button>
+        <button id="double-download" type="button">Download record</button>
+        <button id="double-reset" type="button">New sample</button>
+      </div>
+      <p id="double-notice" role="status"></p>
+    </aside>
+    <section class="panel sample" aria-labelledby="double-sample-title">
+      <header class="section-head"><div><h2 id="double-sample-title">Outer cloth faces kept for comparison</h2><p>Upper layer (ends 1–4) and lower layer (ends 5–8), each recorded from its own four rising and falling ends.</p></div></header>
+      <div class="double-faces">
+        <div><h3>Upper outer face</h3><ol class="face-grid" id="upper-face"></ol></div>
+        <div><h3>Lower outer face</h3><ol class="face-grid" id="lower-face"></ol></div>
+      </div>
     </section>
   </div>
 </main>
